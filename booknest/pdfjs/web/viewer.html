@@ -1,0 +1,15 @@
+<!doctype html><html style="border:none;width:100%;height:100%;"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Viewer</title></head>
+<body style="margin:0;border:none;width:100%;height:100%;">
+  <embed src="" id="pdf" type="application/pdf" width="100%" height="100%" style="border:none;width:100%;height:100%;"></embed>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get('file') || '';
+    if (file) {
+      document.getElementById('pdf').src = file;
+    } else {
+      document.body.innerHTML = '<p>No file specified</p>';
+    }
+  </script>
+</body></html>
